@@ -24,7 +24,8 @@ end $$;
 
 -- user A with MFA (aal2): can create; becomes owner member
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","aal":"aal2"}', false);
-insert into public.projects (owner_id, name, slug) values ('00000000-0000-0000-0000-00000000000a', 'VYRALIO', 'vyralio');
+-- the app inserts with RETURNING (supabase-js .select()), which must not trip the SELECT policy
+insert into public.projects (owner_id, name, slug) values ('00000000-0000-0000-0000-00000000000a', 'VYRALIO', 'vyralio') returning id;
 do $$ begin
   if (select count(*) from public.projects) <> 1 then raise exception 'owner cannot see own project'; end if;
   if (select role from public.project_members limit 1) <> 'owner' then raise exception 'owner membership missing'; end if;
