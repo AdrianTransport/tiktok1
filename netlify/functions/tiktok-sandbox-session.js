@@ -1,4 +1,4 @@
-const { getSession, clearCookie } = require("./tiktok-sandbox-session-lib");
+const { getSession, clearCookie } = require("../lib/tiktok-sandbox-session-lib");
 exports.handler = async (event) => {
   if (event.httpMethod !== "GET" && event.httpMethod !== "POST") return { statusCode: 405, body: "Method Not Allowed" };
   const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
