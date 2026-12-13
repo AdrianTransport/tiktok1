@@ -1,17 +1,18 @@
-# Carmonela Studio
-Instrument gratuit de planificare a promovării organice pentru [@carmonela](https://www.tiktok.com/@carmonela).
+# VYRALIO
 
-## Interfață web
-Deschide `index.html` în browser. Funcționează pe telefon și desktop, fără server și fără cont. Pentru publicare gratuită: Settings → Pages → Deploy from a branch → main → / (root).
+Private command center for managing authorized TikTok accounts: official OAuth, statistics, publishing, LIVE planning, TikTok Ads and an ElevenLabs content studio.
 
-Funcții: idee zilnică, texte de distribuire cu copiere, înregistrarea manuală a urmăritorilor, calculul diferenței și export CSV. Progresul este stocat doar în browserul curent; ștergerea datelor browserului îl poate elimina.
+- Plan and decisions: [`docs/`](docs/) (start with `IMPLEMENTATION-PLAN.md` and `PROGRESS.md`)
+- Setup: [`docs/SETUP.md`](docs/SETUP.md)
+- Old single-page tool: served at `/legacy/` until it is fully replaced
 
-## Program Python existent
+## Development
+
 ```bash
-python promovare_carmonela.py plan
-python promovare_carmonela.py record 850
-python promovare_carmonela.py stats
+npm ci
+cp .env.example .env    # fill in the Supabase values
+npm run dev             # http://localhost:5173
+npm run typecheck && npm test && npm run build
 ```
 
-## Limite
-Nu poate obține automat urmăritori doar dintr-un link. Nu se autentifică în TikTok, nu cumpără urmăritori, nu trimite mesaje în masă și nu publică automat. Promovarea efectivă necesită conținut și distribuire voluntară.
+Netlify Functions live in `netlify/functions` (TypeScript `.mts`, routed under `/api/*`), shared server code in `netlify/lib`. Database migrations and RLS tests are in `supabase/`.
