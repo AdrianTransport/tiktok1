@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Legacy page: localStorage key names, not secrets"
+paths = ['''public/legacy/index\.html''']
+regexes = ['''pvKey="vyralio-[a-z0-9-]+"''']
