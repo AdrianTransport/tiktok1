@@ -42,7 +42,9 @@ jobs:
       - name: Migrations
         run: for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done
       - name: RLS tests
-        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/rls.sql
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/rls.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/rls_accounts.sql
 
   secrets:
     runs-on: ubuntu-latest

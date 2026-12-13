@@ -3,7 +3,7 @@ import { Button, Logo } from "../design-system/components";
 import { useAuth } from "../auth/AuthProvider";
 import { Icon, MOBILE_NAV, NAV, NAV_GROUPS, type NavItem } from "./nav";
 
-export const CURRENT_PHASE = 1;
+export const CURRENT_PHASE = 2;
 
 export function Layout() {
   const { session, signOut } = useAuth();

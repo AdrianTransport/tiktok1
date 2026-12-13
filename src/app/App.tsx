@@ -7,6 +7,18 @@ import { Layout } from "./Layout";
 import { NAV } from "./nav";
 import { OverviewPage } from "../features/overview/OverviewPage";
 import { PhasePage } from "../features/phase/PhasePage";
+import { AccountsPage } from "../features/accounts/AccountsPage";
+import { ProjectsPage } from "../features/projects/ProjectsPage";
+import { IntegrationsPage, LogsPage } from "../features/system/SystemPages";
+import { ProjectsProvider } from "../lib/projects";
+import type { ReactElement } from "react";
+
+const PAGES: Record<string, ReactElement> = {
+  "/accounts": <AccountsPage />,
+  "/projects": <ProjectsPage />,
+  "/integrations": <IntegrationsPage />,
+  "/logs": <LogsPage />,
+};
 
 export function App() {
   const { stage } = useAuth();
@@ -30,15 +42,17 @@ export function App() {
       return <MfaPage mode="verify" />;
     case "ready":
       return (
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<OverviewPage />} />
-            {NAV.filter((n) => n.path !== "/").map((n) => (
-              <Route key={n.path} path={n.path.slice(1)} element={<PhasePage item={n} />} />
-            ))}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
+        <ProjectsProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<OverviewPage />} />
+              {NAV.filter((n) => n.path !== "/").map((n) => (
+                <Route key={n.path} path={n.path.slice(1)} element={PAGES[n.path] ?? <PhasePage item={n} />} />
+              ))}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </ProjectsProvider>
       );
   }
 }
